@@ -1,13 +1,14 @@
 /* eslint-env jest */
 
-import Post from '../src/post.js';test('Create a Post', () => {
-  const post = new Post('Total JS')
+import Post from "../src/post.js";
+test("Create a Post", () => {
+  const post = new Post("Total JS");
   expect(post).toEqual({
-    name: 'Total JS'
-  })
-})
+    name: "Total JS",
+  });
+});
 
-test('Post Summary', () => {
-  const post = new Post('Total JS')
-  expect(post.summary).toBe('Total JS publication number 0')
-})
+test("Post Summary", () => {
+  const post = new Post("Total JS");
+  expect(post.summary).toBe("Total JS publication number 0");
+});
