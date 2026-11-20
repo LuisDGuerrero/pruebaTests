@@ -12,8 +12,18 @@ class Post {
     return `${this.name} publication number ${this.#number}`;
   }
 
-  attach() {}
-  detach() {}
+  getSubscribers() {
+    return this.#subscribers.map((subscriber) => subscriber.name).join(",");
+  }
+
+  attach(user) {
+    if (user instanceof User && !this.#subscribers.includes(user)) {
+      this.#subscribers.push(user);
+    }
+  }
+  detach(user) {
+    this.#subscribers = this.#subscribers.filter((sub) => sub !== user);
+  }
 }
 
 export { Post };
