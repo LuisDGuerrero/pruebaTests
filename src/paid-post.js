@@ -6,11 +6,11 @@ class PaidPost extends Post {
     super(name);
     this.price = price;
   }
-  /* attach(user) {
-    if (user instanceof Client && !this.#subscribers.includes(user)) {
-      this.#subscribers.push(user);
+  attach(user) {
+    if (user instanceof Client) {
+      super.attach(user);
     }
-  } */
+  }
 }
 
 export { PaidPost };

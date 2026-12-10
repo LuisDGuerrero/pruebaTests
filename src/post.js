@@ -21,8 +21,14 @@ class Post {
       this.#subscribers.push(user);
     }
   }
+
   detach(user) {
     this.#subscribers = this.#subscribers.filter((sub) => sub !== user);
+  }
+
+  publish() {
+    this.#number += 1;
+    return this.#subscribers.map((subscriber) => subscriber.notify(this));
   }
 }
 
